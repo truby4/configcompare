@@ -1,0 +1,80 @@
+{{define "app"}} {{with .Err}}
+<div class="error-bar">
+    <span>{{.}}</span>
+</div>
+{{end}}
+
+<main class="diff-viewer">
+    <div class="diff-pane">
+        <div class="pane-header">
+            {{with .FileA}}
+            <h3>{{.Name}}</h3>
+            {{else}}
+            <h3></h3>
+            {{end}}
+            <button
+                class="load-file-button"
+                type="button"
+                data-action="loadA"
+            >
+                Load File
+            </button>
+        </div>
+
+        <div class="pane-content">
+            {{with .FileAResults}}
+            {{range $key, $row := .}}
+            <div class="line-row {{if $row.IsDiff}}line-diff{{else if eq $row.Value ""}}line-empty{{else}}line-unchanged{{end}}">
+                <div class="line-text">{{if ne $row.Value ""}}<span class="line-key">{{$key}},</span><span class="line-val">{{$row.Value}}</span>{{end}}</div>
+            </div>
+            {{end}}
+            {{else}}
+            {{with .FileA}}
+            {{range $key, $row := .Data}}
+            <div class="line-row">
+                <div class="line-text"><span class="line-key">{{$key}},</span><span class="line-val">{{$row}}</span></div>
+            </div>
+            {{end}}
+
+            {{end}}
+            {{end}}
+        </div>
+
+    </div>
+
+    <div class="diff-pane">
+        <div class="pane-header">
+            {{with .FileB}}
+            <h3>{{.Name}}</h3>
+            {{else}}
+            <h3></h3>
+            {{end}}
+            <button
+                class="load-file-button"
+                type="button"
+                data-action="loadB"
+            >
+                Load File
+            </button>
+        </div>
+        <div class="pane-content">
+            {{with .FileBResults}}
+            {{range $key, $row := .}}
+            <div class="line-row {{if $row.IsDiff}}line-diff{{else if eq $row.Value ""}}line-empty{{else}}line-unchanged{{end}}">
+                <div class="line-text">{{if ne $row.Value ""}}<span class="line-key">{{$key}},</span><span class="line-val">{{$row.Value}}</span>{{end}}</div>
+            </div>
+            {{end}}
+            {{else}}
+            {{with .FileB}}
+            {{range $key, $row := .Data}}
+            <div class="line-row">
+                <div class="line-text"><span class="line-key">{{$key}},</span><span class="line-val">{{$row}}</span></div>
+            </div>
+            {{end}}
+
+            {{end}}
+            {{end}}
+        </div>
+    </div>
+</main>
+{{end}}

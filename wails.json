@@ -1,0 +1,21 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+
+  "name": "configcompare",
+  "outputfilename": "configcompare",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "Anthony Truby",
+    "email": "atruby4@icloud.com"
+  },
+  "fileAssociations": [
+    {
+      "ext": "dat",
+      "name": "DAT configuration file",
+      "description": "DAT configuration file"
+    }
+  ]
+}
